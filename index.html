@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L.U.M.I.A - Liability & Underwriting Management Insurance Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>L.U.M.I.A</h1>
+                <span class="tagline">Liability & Underwriting Management Insurance Assistant</span>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#welcome" class="nav-link active">Welcome</a>
+                <a href="#new-client" class="nav-link">New Client</a>
+                <a href="#asset-calculator" class="nav-link">Asset Calculator</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Welcome Page -->
+        <section class="page active" id="welcome">
+            <div class="container">
+                <div class="welcome-content">
+                    <h2>Welcome to L.U.M.I.A</h2>
+                    <p class="welcome-subtitle">Your comprehensive insurance advisory platform</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>Asset Calculator</h3>
+                            <p>Calculate total liability exposure based on home value, vehicle value, income, life insurance, and investments.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">🛡️</div>
+                            <h3>Insurance Tiers</h3>
+                            <p>Get personalized tier recommendations based on your calculated liability exposure.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">💾</div>
+                            <h3>Client Management</h3>
+                            <p>Save and manage client information with our comprehensive dashboard.</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">📄</div>
+                            <h3>Summary Reports</h3>
+                            <p>Generate professional printable summaries for client meetings.</p>
+                        </div>
+                    </div>
+
+                    <div class="cta-section">
+                        <h3>Get Started</h3>
+                        <p>Begin by entering a new client or jump right into the asset calculator.</p>
+                        <div class="cta-buttons">
+                            <button class="btn btn-primary" onclick="navigateTo('new-client')">Add New Client</button>
+                            <button class="btn btn-secondary" onclick="navigateTo('asset-calculator')">Start Calculator</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Client Page -->
+        <section class="page" id="new-client">
+            <div class="container">
+                <h2>New Client</h2>
+                <form class="client-form" id="clientForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="client-name">Full Name *</label>
+                            <input type="text" id="client-name" required placeholder="John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="client-email">Email Address</label>
+                            <input type="email" id="client-email" placeholder="john@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="client-phone">Phone Number</label>
+                            <input type="tel" id="client-phone" placeholder="(555) 123-4567">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="client-age">Age</label>
+                            <input type="number" id="client-age" placeholder="35">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="client-occupation">Occupation</label>
+                            <input type="text" id="client-occupation" placeholder="Software Engineer">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="client-dependents">Number of Dependents</label>
+                            <input type="number" id="client-dependents" placeholder="2">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="saveClient()">Save Client</button>
+                        <button type="button" class="btn btn-secondary" onclick="navigateTo('asset-calculator')">Continue to Calculator</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Asset Calculator Page -->
+        <section class="page" id="asset-calculator">
+            <div class="container">
+                <h2>Asset Calculator</h2>
+                <p class="page-subtitle">Calculate your total liability exposure to determine appropriate insurance coverage</p>
+                
+                <form class="calculator-form" id="calculatorForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="home-value">Home Value ($)</label>
+                            <input type="number" id="home-value" placeholder="350,000" step="1000">
+                            <small>Current market value of your home</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vehicle-value">Vehicle Value ($)</label>
+                            <input type="number" id="vehicle-value" placeholder="45,000" step="1000">
+                            <small>Current value of your vehicle(s)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="annual-income">Annual Income ($)</label>
+                            <input type="number" id="annual-income" placeholder="75,000" step="1000">
+                            <small>Your gross annual income</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="life-insurance">Current Life Insurance ($)</label>
+                            <input type="number" id="life-insurance" placeholder="250,000" step="1000">
+                            <small>Existing life insurance coverage</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="investments">Investment Value ($)</label>
+                            <input type="number" id="investments" placeholder="100,000" step="1000">
+                            <small>401k, IRA, stocks, bonds, etc.</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="calculateExposure()">Calculate Exposure</button>
+                        <button type="button" class="btn btn-secondary" onclick="clearCalculator()">Clear Form</button>
+                    </div>
+                </form>
+
+                <div class="calculator-results" id="calculatorResults" style="display: none;">
+                    <h3>Calculation Results</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <label>Home Value:</label>
+                            <span id="result-home">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <label>Vehicle Value:</label>
+                            <span id="result-vehicle">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <label>Income Liability (10x):</label>
+                            <span id="result-income-liability">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <label>Coverage Gap:</label>
+                            <span id="result-coverage-gap">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <label>Investment Protection (50%):</label>
+                            <span id="result-investment-protection">$0</span>
+                        </div>
+                        <div class="result-item">
+                            <label>Total Exposure:</label>
+                            <span id="result-total-exposure" class="highlight">$0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tier-recommendation">
+                        <h4>Insurance Tier Recommendation</h4>
+                        <div class="tier-info">
+                            <span class="tier-badge" id="tier-badge">Tier 1</span>
+                            <span class="tier-range" id="tier-range">Up to $100,000</span>
+                        </div>
+                        <div class="policy-recommendation" id="policy-recommendation">
+                            <h5>Recommended Policy Limits: <span id="policy-limits">100/300</span></h5>
+                            <p class="policy-explanation" id="policy-explanation"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="generateSummary()">Generate Summary</button>
+                        <button type="button" class="btn btn-secondary" onclick="saveClientData()">Save Client Data</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section class="page" id="dashboard">
+            <div class="container">
+                <h2>Dashboard & Training</h2>
+                <p class="page-subtitle">Client management and agent training materials</p>
+                
+                <!-- Saved Clients -->
+                <div class="dashboard-section">
+                    <h3>Saved Clients</h3>
+                    <div class="clients-list" id="clientsList">
+                        <div class="no-clients">
+                            <p>No clients saved yet. Add a client to get started.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script Training Section -->
+                <div class="dashboard-section">
+                    <h3>Agent Training & Scripts</h3>
+                    <div class="script-training">
+                        <div class="script-section">
+                            <h4>Opening Scripts</h4>
+                            <div class="script-content">
+                                <div class="script-card">
+                                    <h5>Introduction</h5>
+                                    <p>"Thank you for taking the time to meet with me today. I'm here to help protect everything you've worked so hard to build. Over the next few minutes, we'll analyze your assets and determine the right level of coverage to protect you and your family."</p>
+                                </div>
+                                <div class="script-card">
+                                    <h5>Building Rapport</h5>
+                                    <p>"Before we dive into numbers, I'd love to learn more about you. What do you do for work, and what are your main concerns when it comes to protecting your assets?"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="script-section">
+                            <h4>The "Hitting Doctor" Example</h4>
+                            <div class="example-box">
+                                <h5>Scenario: You hit a successful doctor...</h5>
+                                <ul>
+                                    <li><strong>Medical Bills:</strong> $150,000</li>
+                                    <li><strong>Lost Income:</strong> $300,000/year</li>
+                                    <li><strong>Pain & Suffering:</strong> $250,000</li>
+                                    <li><strong>Legal Fees:</strong> $75,000</li>
+                                    <li><strong>Total Lawsuit:</strong> $775,000+</li>
+                                </ul>
+                                <p><em>"This is why we need to ensure your liability coverage exceeds your total exposure. One accident could jeopardize everything you've built."</em></p>
+                            </div>
+                        </div>
+
+                        <div class="script-section">
+                            <h4>Asset Protection Logic</h4>
+                            <div class="script-content">
+                                <div class="logic-card">
+                                    <h5>Home Value</h5>
+                                    <p>"Your home represents a significant portion of your wealth. If someone were injured on your property, your home could be at risk."</p>
+                                </div>
+                                <div class="logic-card">
+                                    <h5>Income Protection</h5>
+                                    <p>"We calculate future earning potential at 10x your current income to ensure your family is protected if you're unable to work."</p>
+                                </div>
+                                <div class="logic-card">
+                                    <h5>Investment Protection</h5>
+                                    <p>"We protect 50% of your investments because they're often the largest target in a lawsuit."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="script-section">
+                            <h4>Insurance Tier Explanations</h4>
+                            <div class="tier-explanations">
+                                <div class="tier-card">
+                                    <h5>Tier 1: Up to $100,000</h5>
+                                    <p>Basic coverage for minimal assets. Suitable for renters or those with very limited assets.</p>
+                                </div>
+                                <div class="tier-card">
+                                    <h5>Tier 2: $100,000 - $300,000</h5>
+                                    <p>Standard coverage for moderate assets. Common for homeowners with basic investments.</p>
+                                </div>
+                                <div class="tier-card">
+                                    <h5>Tier 3: $300,000 - $500,000</h5>
+                                    <p>Enhanced coverage for significant assets. Recommended for homeowners with substantial investments.</p>
+                                </div>
+                                <div class="tier-card">
+                                    <h5>Tier 4: $500,000+</h5>
+                                    <p>Maximum protection for high-net-worth individuals. Essential for those with substantial assets to protect.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="script-section">
+                            <h4>Closing Techniques</h4>
+                            <div class="closing-techniques">
+                                <div class="technique-card">
+                                    <h5>Assumption Close</h5>
+                                    <p>"Based on your assets, I recommend we move forward with [Tier] coverage. When would you like to start the policy?"</p>
+                                </div>
+                                <div class="technique-card">
+                                    <h5>Summary Close</h5>
+                                    <p>"Let me recap: Your total exposure is $X, and we recommend $Y in coverage to fully protect your assets. Does this make sense to move forward?"</p>
+                                </div>
+                                <div class="technique-card">
+                                    <h5>Choice Close</h5>
+                                    <p>"Would you prefer to start with the $X policy today, or would you like to review the $Y option with your spouse first?"</p>
+                                </div>
+                                <div class="technique-card">
+                                    <h5>Urgency Close</h5>
+                                    <p>"Insurance rates are increasing, and your current coverage leaves you exposed. Can we finalize this today to ensure you're protected?"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="script-section">
+                            <h4>Follow-Up Scripts</h4>
+                            <div class="follow-up-scripts">
+                                <div class="script-card">
+                                    <h5>Same-Day Follow-Up</h5>
+                                    <p>"I wanted to follow up on our conversation today. Do you have any questions about the coverage we discussed?"</p>
+                                </div>
+                                <div class="script-card">
+                                    <h5>Quote Delivery</h5>
+                                    <p>"I've prepared your personalized quote based on our discussion. The numbers show exactly why [Tier] coverage is the right choice for your situation."</p>
+                                </div>
+                                <div class="script-card">
+                                    <h5>Closing Call</h5>
+                                    <p>"I've reviewed everything with you, and we're ready to get you protected. Can we schedule the policy to start [date]?"</p>
+                                </div>
+                                <div class="script-card">
+                                    <h5>Policy Delivery</h5>
+                                    <p>"Congratulations! Your policy is now active. Keep my contact information handy, and let's review your coverage annually to ensure it grows with your assets."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Page -->
+        <section class="page" id="summary">
+            <div class="container">
+                <div class="summary-page" id="summaryPage">
+                    <button onclick="window.print()" class="print-button">Print Summary</button>
+                    <div class="summary-content">
+                        <h2>Client Coverage Analysis</h2>
+                        <div id="summaryClientInfo"></div>
+                        <div id="summaryAssets"></div>
+                        <div id="summaryRecommendations"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 L.U.M.I.A - Liability & Underwriting Management Insurance Assistant</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
